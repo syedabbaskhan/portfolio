@@ -1,0 +1,65 @@
+.services__grid {
+  margin-top: 46px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.services__card {
+  padding: 32px 28px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.services__icon {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.services__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.services__card:hover .services__icon {
+  box-shadow: 0 0 22px -4px var(--accent-glow);
+  transform: translateY(-2px);
+}
+
+.services__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.services__desc {
+  color: var(--text-dim);
+  line-height: 1.65;
+  font-size: 1rem;
+}
+
+@media (max-width: 720px) {
+  .services__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .services__card {
+    padding: 26px 22px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services__card:hover .services__icon {
+    transform: none;
+  }
+}

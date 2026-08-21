@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+
+# editor / tooling / deploy artifacts
+.claude/
+.vercel
+*.log
+npm-debug.log*
+

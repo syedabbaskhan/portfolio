@@ -1,0 +1,380 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 78%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 28px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 32px;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-dim);
+  margin-bottom: 18px;
+  max-height: 2.4em;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.5s ease, max-height 0.55s ease, margin-bottom 0.55s ease,
+    transform 0.5s ease;
+}
+
+/* once the page has finished loading, the status line collapses away */
+.hero__eyebrow--done {
+  opacity: 0;
+  max-height: 0;
+  margin-bottom: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+}
+
+.hero__eyebrow-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+  animation: heroEyebrowPulse 1.1s ease-in-out infinite;
+}
+
+.hero__eyebrow-dots::after {
+  content: '';
+  animation: heroEyebrowDots 1.4s steps(1, end) infinite;
+}
+
+@keyframes heroEyebrowPulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes heroEyebrowDots {
+  0% { content: ''; }
+  25% { content: '.'; }
+  50% { content: '..'; }
+  75% { content: '...'; }
+  100% { content: ''; }
+}
+
+.hero__name {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  min-height: 1.1em;
+  color: var(--text);
+}
+
+.hero__caret {
+  display: inline-block;
+  width: 3px;
+  height: 0.95em;
+  margin-left: 6px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow);
+  animation: heroBlink 1s step-end infinite;
+}
+
+@keyframes heroBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.hero__role {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 2.4vw, 1.4rem);
+  font-weight: 500;
+  min-height: 1.4em;
+  background: linear-gradient(100deg, var(--accent), #7dd3ff 60%, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero__tagline {
+  margin-top: 20px;
+  max-width: 30ch;
+  color: var(--text-dim);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.hero__cta {
+  margin-top: 34px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 13px 26px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #04121a;
+  box-shadow: 0 0 0 rgba(0, 246, 255, 0);
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -8px var(--accent-glow), 0 0 0 1px var(--accent);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn--ghost:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.hero__viz {
+  position: relative;
+  height: min(72vh, 620px);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.hero__portrait {
+  position: relative;
+  width: min(74%, 440px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  transform: rotateX(var(--tiltX, 0deg)) rotateY(var(--tiltY, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease-out;
+}
+
+/* soft cyan bloom behind the photo */
+.hero__portrait-glow {
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 66%);
+  filter: blur(6px);
+  animation: heroRingPulse 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* glowing ring framing the portrait */
+.hero__portrait-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  box-shadow:
+    0 0 32px -6px var(--accent-glow),
+    inset 0 0 40px -12px var(--accent-glow);
+  animation: heroRingSpin 18s linear infinite;
+  pointer-events: none;
+}
+
+.hero__portrait-ring::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+
+/* fixed circular frame that clips the photo */
+.hero__portrait-media {
+  position: relative;
+  z-index: 2;
+  width: 88%;
+  height: 88%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 36%, rgba(0, 246, 255, 0.14), rgba(4, 12, 20, 0.92) 72%);
+  box-shadow: 0 0 30px -10px var(--accent-glow), inset 0 0 44px -16px var(--accent-glow);
+}
+
+/* the actual photo — a transparent cutout, zoomed so the subject fills the circle */
+.hero__portrait-img {
+  position: absolute;
+  left: 50%;
+  top: -14%;
+  width: 186%;
+  height: auto;
+  transform: translateX(-50%);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* travelling scan line over the photo */
+.hero__portrait-scan {
+  position: absolute;
+  z-index: 3;
+  width: 88%;
+  height: 88%;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle, #000 99%, transparent 100%);
+  mask-image: radial-gradient(circle, #000 99%, transparent 100%);
+}
+
+.hero__portrait-scan::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 26%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--accent-soft) 45%,
+    rgba(0, 246, 255, 0.28) 50%,
+    var(--accent-soft) 55%,
+    transparent
+  );
+  animation: heroScan 4.5s ease-in-out infinite;
+}
+
+@keyframes heroRingPulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.04); }
+}
+
+@keyframes heroRingSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes heroScan {
+  0% { top: -26%; }
+  50% { top: 100%; }
+  100% { top: -26%; }
+}
+
+.hero__scroll {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  transition: color 0.25s ease;
+}
+
+.hero__scroll:hover {
+  color: var(--accent);
+}
+
+.hero__scroll-dot {
+  width: 22px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  position: relative;
+}
+
+.hero__scroll-dot::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 3px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--accent);
+  transform: translateX(-50%);
+  animation: heroScrollDot 1.6s ease-in-out infinite;
+}
+
+@keyframes heroScrollDot {
+  0% { opacity: 0; transform: translate(-50%, 0); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, 12px); }
+}
+
+@media (max-width: 880px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: 96px;
+    gap: 8px;
+  }
+  .hero__text {
+    order: 2;
+  }
+  .hero__viz {
+    order: 1;
+    height: 46vh;
+  }
+  .hero__tagline {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero__cta {
+    justify-content: center;
+  }
+  .hero__scroll {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__caret,
+  .hero__portrait-glow,
+  .hero__portrait-ring,
+  .hero__portrait-scan::after,
+  .hero__scroll-dot::after {
+    animation: none;
+  }
+}

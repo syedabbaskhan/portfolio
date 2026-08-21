@@ -1,0 +1,82 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at 50% 50%, #0c0c16 0%, #06060a 70%, #030305 100%);
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.7s ease, clip-path 0.7s cubic-bezier(0.7, 0, 0.3, 1);
+  clip-path: inset(0 0 0 0);
+}
+
+.intro--leaving {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+}
+
+.intro__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.intro__label {
+  position: absolute;
+  bottom: 12%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.intro__name {
+  font-family: var(--font-mono);
+  font-size: clamp(0.85rem, 2.4vw, 1.15rem);
+  letter-spacing: 0.5em;
+  padding-left: 0.5em;
+  color: var(--accent);
+  text-shadow: 0 0 18px var(--accent-glow);
+  animation: introFadeUp 1.2s ease both;
+}
+
+.intro__role {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  animation: introFadeUp 1.2s ease 0.3s both;
+}
+
+.intro__skip {
+  position: absolute;
+  bottom: 26px;
+  right: 26px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  color: var(--text-faint);
+  padding: 8px 12px;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.intro__skip:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+@keyframes introFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
