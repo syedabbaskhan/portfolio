@@ -17,8 +17,8 @@ export default function About() {
             4th semester with expected graduation in <strong>2028</strong>.
           </p>
           <p className="about__text">
-            My experience spans automated workflows, AI-integrated applications, and
-            full-stack systems. I build tools that connect language models, APIs, and
+            My hands-on work spans automated workflows, AI-integrated applications, and
+            full-stack web apps. I build tools that connect language models, APIs, and
             databases into products that actually get work done.
           </p>
           <p className="about__text">
@@ -41,7 +41,7 @@ export default function About() {
             </div>
             <div className="about__panel-row">
               <span className="about__panel-label">Focus</span>
-              <span className="about__panel-value">AI Automation · Full Stack</span>
+              <span className="about__panel-value">AI Apps · Automation</span>
             </div>
             <div className="about__panel-row">
               <span className="about__panel-label">Status</span>

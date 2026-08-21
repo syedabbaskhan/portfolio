@@ -123,9 +123,17 @@
   -webkit-text-fill-color: transparent;
 }
 
+.hero__stack {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+}
+
 .hero__tagline {
-  margin-top: 20px;
-  max-width: 30ch;
+  margin-top: 18px;
+  max-width: 46ch;
   color: var(--text-dim);
   font-size: 1rem;
   line-height: 1.6;

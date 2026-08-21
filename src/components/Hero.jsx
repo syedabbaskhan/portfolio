@@ -41,7 +41,7 @@ function useTyping(sequence) {
 export default function Hero() {
   const vizRef = useRef(null)
   const frame = useRef(0)
-  const [name, role] = useTyping(['Syed Abbas Khan', 'AI Automation & Full Stack Developer'])
+  const [name, role] = useTyping(['Syed Abbas Khan', 'AI Developer & AI Student'])
   const [reduced, setReduced] = useState(false)
   const [loaded, setLoaded] = useState(false)
 
@@ -115,8 +115,10 @@ export default function Hero() {
             <span className="hero__caret" />
           </h1>
           <h2 className="hero__role">{role}</h2>
+          <p className="hero__stack">Machine Learning · FastAPI · React</p>
           <p className="hero__tagline">
-            Turning ideas into automated, intelligent systems.
+            I build AI-powered tools and automations that turn repetitive, manual
+            work into systems that run themselves.
           </p>
           <div className="hero__cta">
             <button className="btn btn--primary" onClick={() => scrollTo('projects')}>
