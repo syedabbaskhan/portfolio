@@ -1,60 +1,88 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { NAV } from '../data/content'
 import './Navbar.css'
 
-const LINKS = [
-  { label: 'About', id: 'about' },
-  { label: 'Skills', id: 'skills' },
-  { label: 'Projects', id: 'projects' },
-  { label: 'Services', id: 'services' },
-  { label: 'Contact', id: 'connections' },
-]
-
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState('home')
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
+  // border strengthens once the page has scrolled
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
+    const onScroll = () => setScrolled(window.scrollY > 24)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const go = (id) => {
-    setOpen(false)
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-  }
+  // highlight the section currently in the middle of the viewport
+  useEffect(() => {
+    const sections = NAV.map((n) => document.getElementById(n.id)).filter(Boolean)
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' },
+    )
+    sections.forEach((s) => io.observe(s))
+    return () => io.disconnect()
+  }, [])
+
+  // mobile menu: lock page scroll, close on Escape or when the viewport grows
+  useEffect(() => {
+    const html = document.documentElement
+    html.classList.toggle('menu-open', open)
+    if (!open) return
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    const onResize = () => window.innerWidth > 900 && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('resize', onResize)
+    return () => {
+      html.classList.remove('menu-open')
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [open])
+
+  const close = () => setOpen(false)
 
   return (
-    <motion.header
-      className={`nav ${scrolled ? 'nav--scrolled' : ''}`}
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-    >
-      <button className="nav__brand" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-        <span className="nav__brand-mark">SAK</span>
-        <span className="nav__brand-dot" />
-      </button>
+    <header className={`nav ${scrolled ? 'nav--scrolled' : ''} ${open ? 'nav--open' : ''}`} data-b="nav">
+      <div className="nav__bar">
+        <a className="nav__brand" href="#home" aria-label="Syed Abbas Khan, back to top" onClick={close}>
+          <span className="nav__mark" aria-hidden="true" />
+          <span className="nav__brand-text">S.A.K</span>
+        </a>
 
-      <nav className={`nav__links ${open ? 'nav__links--open' : ''}`}>
-        {LINKS.map((l) => (
-          <button key={l.id} onClick={() => go(l.id)}>
-            {l.label}
-          </button>
-        ))}
-      </nav>
+        <nav id="primary-nav" className="nav__links" aria-label="Primary">
+          <ul>
+            {NAV.map((n, i) => (
+              <li key={n.id} style={{ '--k': i }}>
+                <a
+                  href={`#${n.id}`}
+                  className={active === n.id ? 'is-active' : undefined}
+                  aria-current={active === n.id ? 'true' : undefined}
+                  onClick={close}
+                >
+                  <span className="nav__num" aria-hidden="true">
+                    0{i + 1}
+                  </span>
+                  {n.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-      <button
-        className={`nav__burger ${open ? 'is-open' : ''}`}
-        onClick={() => setOpen((v) => !v)}
-        aria-label="Toggle menu"
-      >
-        <span />
-        <span />
-        <span />
-      </button>
-    </motion.header>
+        <button
+          className="nav__toggle"
+          aria-expanded={open}
+          aria-controls="primary-nav"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span />
+          <span />
+        </button>
+      </div>
+    </header>
   )
 }

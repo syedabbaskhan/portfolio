@@ -1,0 +1,110 @@
+.contact__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3rem, 10.4vw, 9.5rem);
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.contact__title span {
+  display: block;
+}
+.contact__title .o--red {
+  -webkit-text-stroke-width: clamp(1.5px, 0.14vw, 2.5px);
+}
+
+.contact__text {
+  max-width: 52ch;
+  margin-top: clamp(24px, 3vw, 36px);
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  color: var(--muted);
+}
+
+.contact__links {
+  margin-top: clamp(40px, 6vw, 72px);
+  border-top: 1px solid var(--line);
+}
+.contact__links li {
+  border-bottom: 1px solid var(--line);
+}
+
+.contact__link {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: clamp(20px, 2.6vw, 30px) clamp(12px, 2vw, 24px);
+  overflow: hidden;
+  transition: color 0.3s ease;
+}
+/* red fill rises from the bottom on hover */
+.contact__link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.5s var(--ease);
+}
+.contact__link > * {
+  position: relative;
+}
+.contact__link:hover,
+.contact__link:focus-visible {
+  color: var(--bg);
+}
+.contact__link:hover::before,
+.contact__link:focus-visible::before {
+  transform: scaleY(1);
+}
+.contact__link:focus-visible {
+  outline-offset: -3px;
+}
+
+.contact__net {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.2vw, 2.8rem);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.contact__icon {
+  font-size: 0.8em;
+}
+.contact__url {
+  font-family: var(--font-mono);
+  font-size: clamp(0.74rem, 1vw, 0.9rem);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  transition: color 0.3s ease;
+}
+.contact__link:hover .contact__url,
+.contact__link:focus-visible .contact__url {
+  color: var(--bg);
+}
+.contact__arrow {
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  transition: transform 0.4s var(--ease);
+}
+.contact__link:hover .contact__arrow,
+.contact__link:focus-visible .contact__arrow {
+  transform: translate(4px, -4px);
+}
+
+@media (max-width: 720px) {
+  .contact__link {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 16px;
+  }
+  .contact__url {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

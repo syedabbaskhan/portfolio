@@ -1,16 +1,24 @@
-import Reveal from './Reveal'
+import { LINKS, SITE } from '../data/content'
 import './Footer.css'
 
 export default function Footer() {
   return (
-    <footer className="footer">
+    <footer className="footer" data-b="footer">
       <div className="footer__inner">
-        <Reveal as="p" className="footer__tagline" y={20}>
-          Turning ideas into automated, intelligent systems.
-        </Reveal>
-        <Reveal as="p" className="footer__copy" y={20} delay={0.05}>
-          © 2026 Syed Abbas Khan. Built with React &amp; Three.js
-        </Reveal>
+        <div>
+          <p className="footer__name">{SITE.name}</p>
+          <p className="footer__tag">Built with curiosity and code.</p>
+        </div>
+
+        <ul className="footer__links" aria-label="Social links">
+          {[LINKS.github, LINKS.linkedin].map((l) => (
+            <li key={l.label}>
+              <a href={l.href} target="_blank" rel="noopener noreferrer">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   )
